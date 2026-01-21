@@ -26,10 +26,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[#0a0a0c] text-slate-200 overflow-x-hidden`}
       >
-         <Navbar />
-        {children}
+         <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-indigo-600/10 rounded-full blur-[140px]" />
+          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-violet-600/10 rounded-full blur-[140px]" />
+        </div>
+
+        <div className="relative z-10 min-h-screen">
+          <Navbar />
+          {children}
+        </div>
       </body>
     </html>
   );
