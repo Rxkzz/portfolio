@@ -1,8 +1,21 @@
 "use client";
 
 import { ChevronRight, Sparkles } from "lucide-react";
+import { navLinks } from "../data/navLinks";
+import { useState, useEffect, } from "react";
 
 export default function Hero() {
+    const [open, setOpen] = useState(false);
+    const scrollTo = (id: string) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        window.scrollTo({
+          top: el.offsetTop - 80,
+          behavior: "smooth",
+        });
+        setOpen(false);
+      };
+      const projectLink = navLinks.find((l) => l.name === "Project");
   return (
     <section id="home" className="relative min-h-screen flex items-center px-6 pt-20 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full">
@@ -15,26 +28,33 @@ export default function Hero() {
                 BUILDING <br />
               <span className="text-gradient">DIGITAL EXPERIENCES.</span>
             </h1>
+            
+            
             <div className="flex flex-col lg:flex-row items-center gap-10">
                <p className="text-slate-400 text-xl max-w-lg font-light leading-relaxed">
                I design and develop modern web applications with clean architecture, 
               scalable systems, and a strong focus on user experience.
                </p>
                <div className="flex gap-4">
-                  <button onClick={() => scrollTo('project')} className="bg-white text-black px-10 py-5 rounded-2xl font-black hover:bg-indigo-600 hover:text-white transition-all flex items-center gap-3 shadow-2xl shadow-white/5">VIEW PROJECT <ChevronRight size={18} /></button>
+                  {/* Replace the map with a single button for "Project" */}
+                  {projectLink && (
+                    <button
+                      onClick={() => scrollTo(projectLink.id)}
+                      className="bg-white text-black px-10 py-5 rounded-2xl font-black hover:bg-indigo-600 hover:text-white transition-all flex items-center gap-3 shadow-2xl shadow-white/5"
+                    >
+                      VIEW PROJECT <ChevronRight size={18} />
+                    </button>
+                  )}
                </div>
             </div>
           </div>
         </div>
         <div className="pointer-events-none absolute inset-0 z-0 hidden lg:block">
 
-{/* kiri atas - besar (anchor visual) */}
 <div className="absolute -top-32 -left-32 w-[350px] h-[350px] glass rounded-full border-indigo-500/10 blur-[1px] animate-float-slow" />
 
-{/* kanan atas - medium */}
 <div className="absolute top-24 right-[-120px] w-[300px] h-[300px] glass rounded-full border-violet-500/10 animate-float" />
 
-{/* kanan bawah - kecil (accent) */}
 <div className="absolute bottom-24 right-24 w-[160px] h-[160px] glass rounded-full border-indigo-500/10 animate-float-slow" />
 
 </div>
