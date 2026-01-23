@@ -1,8 +1,21 @@
 "use client";
 
 import { ChevronRight, Sparkles } from "lucide-react";
+import { navLinks } from "../data/navLinks";
+import { useState, useEffect, } from "react";
 
 export default function Hero() {
+    const [open, setOpen] = useState(false);
+    const scrollTo = (id: string) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        window.scrollTo({
+          top: el.offsetTop - 80,
+          behavior: "smooth",
+        });
+        setOpen(false);
+      };
+      const projectLink = navLinks.find((l) => l.name === "Project");
   return (
     <section id="home" className="relative min-h-screen flex items-center px-6 pt-20 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full">
@@ -13,15 +26,24 @@ export default function Hero() {
             </div>
             <h1 className="text-6xl md:text-[7.5rem] font-black text-white leading-[0.9] mb-10 tracking-tighter">
                 BUILDING <br />
-              <span className="text-gradient">DIGITAL EXPERIENCES.</span>
+              <span className="bg-gradient-to-r from-indigo-600 via-indigo-300 to-indigo-500 bg-clip-text text-transparent">DIGITAL EXPERIENCES.</span>
             </h1>
+            
+            
             <div className="flex flex-col lg:flex-row items-center gap-10">
                <p className="text-slate-400 text-xl max-w-lg font-light leading-relaxed">
                I design and develop modern web applications with clean architecture, 
               scalable systems, and a strong focus on user experience.
                </p>
                <div className="flex gap-4">
-                  <button className="bg-white text-black px-10 py-5 rounded-2xl font-black hover:bg-indigo-600 hover:text-white transition-all flex items-center gap-3 shadow-2xl shadow-white/5">VIEW PROJECT <ChevronRight size={18} /></button>
+                  {projectLink && (
+                    <button
+                      onClick={() => scrollTo(projectLink.id)}
+                      className="bg-white text-black px-10 py-5 rounded-2xl font-black hover:bg-indigo-600 hover:text-white transition-all flex items-center gap-3 shadow-2xl shadow-white/5"
+                    >
+                      VIEW PROJECT <ChevronRight size={18} />
+                    </button>
+                  )}
                </div>
             </div>
           </div>
