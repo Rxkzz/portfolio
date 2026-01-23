@@ -36,6 +36,7 @@ export default function Hero() {
               scalable systems, and a strong focus on user experience.
                </p>
                <div className="flex gap-4">
+
                   {projectLink && (
                     <button
                       onClick={() => scrollTo(projectLink.id)}
