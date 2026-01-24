@@ -105,7 +105,7 @@ export default function Navbar() {
     ))}
 
     <button
-      onClick={() => scrollTo("kontak")}
+      onClick={() => scrollTo("Contact")}
       className="
         mt-4
         w-full bg-indigo-600 text-white
